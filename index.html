@@ -1,0 +1,216 @@
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relationship Timeline</title>
+    <script src="https://cdn.jsdelivr.net/npm/react@18.0.0/umd/react.development.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/react-dom@18.0.0/umd/react-dom.development.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@babel/standalone/babel.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"></link>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f0f2f5;
+        }
+        
+        .glow-effect {
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.7);
+            transition: all 0.3s ease;
+        }
+        
+        .hue-shift {
+            filter: hue-rotate(45deg);
+            transition: filter 2s ease-in-out;
+        }
+        
+        .text-glow {
+            text-shadow: 0 0 10px currentColor;
+            transition: text-shadow 0.5s ease;
+        }
+        
+        .voice-animation {
+            animation: speak 1s infinite alternate;
+        }
+        
+        @keyframes speak {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.05); }
+        }
+        
+        .table-row:hover {
+            background-color: rgba(255, 255, 255, 0.8);
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState } = React;
+        
+        // Relationship data based on the provided text
+        const relationshipsData = [
+            {
+                id: 1,
+                stage: "Grade 9",
+                description: "First serious relationship, experienced heartbreak.",
+                image: "https://picsum.photos/seed/g9/200/150.jpg"
+            },
+            {
+                id: 2,
+                stage: "Senior High Grade 12",
+                description: "Second relationship, focused on self-love before commitment.",
+                image: "https://picsum.photos/seed/sh/200/150.jpg"
+            },
+            {
+                id: 3,
+                stage: "College LPU",
+                description: "Third relationship, involved third parties and immature behavior.",
+                image: "https://picsum.photos/seed/lpu/200/150.jpg"
+            },
+            {
+                id: 4,
+                stage: "Unknown",
+                description: "Fourth relationship, couldn't move on due to third party involvement.",
+                image: "https://picsum.photos/seed/fourth/200/150.jpg"
+            },
+            {
+                id: 5,
+                stage: "Intramuros",
+                description: "Fifth relationship, complicated by existing boyfriend and confusion about feelings.",
+                image: "https://picsum.photos/seed/intra/200/150.jpg"
+            },
+            {
+                id: 6,
+                stage: "Lavanderia",
+                description: "Sixth relationship, rushed declaration during nursing studies at PLM.",
+                image: "https://picsum.photos/seed/lavanderia/200/150.jpg"
+            },
+            {
+                id: 7,
+                stage: "Alfonso Whiskey",
+                description: "Seventh relationship, unrequited love and door slamming incident.",
+                image: "https://picsum.photos/seed/alfonso/200/150.jpg"
+            },
+            {
+                id: 8,
+                stage: "Freedom Wall",
+                description: "Eighth relationship, bullying experience and realization about impermanence.",
+                image: "https://picsum.photos/seed/freedomwall/200/150.jpg"
+            },
+            {
+                id: 9,
+                stage: "Z-Axis Party",
+                description: "Ninth relationship, bigamy discovery and final chapter in polygamy era.",
+                image: "https://picsum.photos/seed/zaxis/200/150.jpg"
+            }
+        ];
+        
+        function RelationshipTable() {
+            const [selectedRow, setSelectedRow] = useState(null);
+            const [showImage, setShowImage] = useState(false);
+            const [imageSrc, setImageSrc] = useState("");
+            const [isAnimating, setIsAnimating] = useState(false);
+            const [voices, setVoices] = useState([]);
+            
+            const handleRowClick = (relationship) => {
+                if (selectedRow === relationship.id) {
+                    setSelectedRow(null);
+                    setShowImage(false);
+                } else {
+                    setSelectedRow(relationship.id);
+                    setImageSrc(relationship.image);
+                    setShowImage(true);
+                    
+                    // Simulate AI voice reading
+                    setTimeout(() => {
+                        setIsAnimating(true);
+                        simulateVoiceReading(relationship.description);
+                    }, 500);
+                }
+            };
+            
+            const simulateVoiceReading = (text) => {
+                // In a real app, we would use Web Speech API
+                console.log("Simulating voice reading:", text);
+                
+                // For demo purposes, just animate
+                setTimeout(() => {
+                    setIsAnimating(false);
+                }, 3000);
+            };
+            
+            return (
+                <div className="container mx-auto p-4 max-w-6xl">
+                    <h1 className="text-3xl font-bold mb-6 text-center">My Relationship Journey</h1>
+                    
+                    <div className="bg-white rounded-lg shadow-md overflow-hidden">
+                        <table className="min-w-full divide-y divide-gray-200">
+                            <thead className="bg-gray-50">
+                                <tr>
+                                    <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                        Stage
+                                    </th>
+                                    <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                        Description
+                                    </th>
+                                    <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                        Details
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody className="bg-white divide-y divide-gray-200">
+                                {relationshipsData.map((relationship) => (
+                                    <React.Fragment key={relationship.id}>
+                                        <tr 
+                                            className={`table-row ${selectedRow === relationship.id ? 'bg-blue-50' : 'hover:bg-gray-50'}`}
+                                            onClick={() => handleRowClick(relationship)}
+                                        >
+                                            <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
+                                                {relationship.stage}
+                                            </td>
+                                            <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                                                {relationship.description}
+                                            </td>
+                                            <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                                                Click for details
+                                            </td>
+                                        </tr>
+                                        
+                                        {selectedRow === relationship.id && showImage && (
+                                            <tr>
+                                                <td colSpan="3" className="px-6 py-4">
+                                                    <div className="flex justify-center">
+                                                        <img 
+                                                            src={imageSrc} 
+                                                            alt={`${relationship.stage} relationship`} 
+                                                            className={`rounded-lg transition-all duration-2000 ${isAnimating ? 'glow-effect hue-shift' : ''}`}
+                                                        />
+                                                    </div>
+                                                    <p className={`mt-4 text-center text-lg ${isAnimating ? 'text-glow' : ''}`}>
+                                                        {relationship.description}
+                                                    </p>
+                                                </td>
+                                            </tr>
+                                        )}
+                                    </React.Fragment>
+                                ))}
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div className="mt-6 text-center text-gray-600">
+                        <p>Click on any row to see details, images, and hear the story.</p>
+                    </div>
+                </div>
+            );
+        }
+        
+        ReactDOM.render(<RelationshipTable />, document.getElementById('root'));
+    </script>
+</body>
+</html>
